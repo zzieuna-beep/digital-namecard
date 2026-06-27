@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>허지은 | 대리</title>
+  <style>
+    /* ── 토큰 ── */
+    :root {
+      --bg:        linear-gradient(145deg, #ffffff 0%, #ddeeff 100%);
+      --card:      #ffffff;
+      --text:      #1d1d1f;
+      --sub:       #6e6e73;
+      --accent:    #0071e3;
+      --accent-h:  #005bb5;
+      --border:    #d2d2d7;
+      --avatar-bg: #d2d2d7;
+      --shadow:    0 8px 40px rgba(0, 113, 227, .15), 0 2px 8px rgba(0,0,0,.06);
+      --radius:    20px;
+    }
+    [data-theme="dark"] {
+      --bg:        linear-gradient(145deg, #0d1b3e 0%, #000000 100%);
+      --card:      #1c1c1e;
+      --text:      #f5f5f7;
+      --sub:       #98989d;
+      --accent:    #2997ff;
+      --accent-h:  #60b8ff;
+      --border:    #38383a;
+      --avatar-bg: #38383a;
+      --shadow:    0 8px 40px rgba(0,0,0,.6), 0 2px 8px rgba(0,0,0,.4);
+    }
+
+    /* ── 리셋 & 기반 ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      transition: background .5s, color .3s;
+      padding: 24px 16px;
+    }
+
+    /* ── 토글 버튼 ── */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .3s, transform .15s;
+      z-index: 100;
+    }
+    .theme-toggle:hover { transform: scale(1.08); }
+    .theme-toggle svg { width: 20px; height: 20px; }
+    .icon-sun  { display: none; }
+    .icon-moon { display: block; }
+    [data-theme="dark"] .icon-sun  { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    /* ── 카드 ── */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 48px 40px 40px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      transition: background .3s, box-shadow .5s;
+    }
+
+    /* ── 아바타 ── */
+    .avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 3px solid var(--border);
+      transition: border-color .3s, background .3s;
+    }
+    .avatar svg { width: 56px; height: 56px; color: var(--sub); }
+
+    /* ── 이름 / 직함 ── */
+    .name {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -.5px;
+      margin-bottom: 4px;
+    }
+    .title {
+      font-size: .95rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .company {
+      font-size: .85rem;
+      color: var(--sub);
+      margin-bottom: 16px;
+    }
+    .bio {
+      font-size: .9rem;
+      color: var(--sub);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    /* ── 구분선 ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 24px;
+      transition: border-color .3s;
+    }
+
+    /* ── 연락처 목록 ── */
+    .contacts {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+    .contacts li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .88rem;
+      color: var(--sub);
+    }
+    .contacts li svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--accent); }
+    .contacts li a { color: var(--sub); text-decoration: none; transition: color .2s; }
+    .contacts li a:hover { color: var(--accent); }
+
+    /* ── SNS 버튼 ── */
+    .sns-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .sns-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.6);
+      border: 1px solid var(--border);
+      color: var(--sub);
+      text-decoration: none;
+      font-size: .75rem;
+      font-weight: 500;
+      transition: background .25s, border-color .25s, color .25s,
+                  transform .2s cubic-bezier(.34,1.56,.64,1),
+                  box-shadow .25s;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .sns-btn { background: rgba(255,255,255,.04); }
+    .sns-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: scale(1.08) translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 113, 227, .35);
+    }
+    [data-theme="dark"] .sns-btn:hover {
+      box-shadow: 0 6px 20px rgba(41, 151, 255, .4);
+    }
+    .sns-btn svg { width: 22px; height: 22px; }
+
+    /* ── 반응형 ── */
+    @media (max-width: 440px) {
+      .card { padding: 36px 24px 32px; }
+      .name { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 다크/라이트 토글 -->
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="테마 전환">
+  <!-- 달 아이콘 (라이트 모드에서 표시) -->
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+  <!-- 해 아이콘 (다크 모드에서 표시) -->
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"/>
+    <line x1="12" y1="1" x2="12" y2="3"/>
+    <line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/>
+    <line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+</button>
+
+<!-- 명함 카드 -->
+<div class="card">
+
+  <!-- 프로필 사진 (원형 placeholder) -->
+  <div class="avatar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+      <circle cx="12" cy="7" r="4"/>
+    </svg>
+  </div>
+
+  <!-- 이름 / 직함 / 회사 / 소개 -->
+  <h1 class="name">허지은</h1>
+  <p class="title">대리</p>
+  <p class="company">메타넷</p>
+  <p class="bio">5년차 재경팀 결산 담당. 커피와 자동화 도구를 사랑합니다.</p>
+
+  <hr class="divider" />
+
+  <!-- 연락처 -->
+  <ul class="contacts">
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+      <a href="mailto:jieun_315@naver.com">jieun_315@naver.com</a>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91A16 16 0 0 0 15 15.91l.82-.82a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>010-7323-3683</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span>서울, 대한민국</span>
+    </li>
+  </ul>
+
+  <hr class="divider" />
+
+  <!-- SNS 링크 -->
+  <div class="sns-grid">
+    <a class="sns-btn" href="https://linkedin.com/in/minsu-kim" target="_blank" rel="noopener">
+      <!-- LinkedIn -->
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+        <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+      </svg>
+      LinkedIn
+    </a>
+    <a class="sns-btn" href="https://github.com/minsu-dev" target="_blank" rel="noopener">
+      <!-- GitHub -->
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+      </svg>
+      GitHub
+    </a>
+    <a class="sns-btn" href="https://minsu.dev" target="_blank" rel="noopener">
+      <!-- 블로그 -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      Blog
+    </a>
+  </div>
+
+</div>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', html.dataset.theme);
+  }
+
+  // 저장된 테마 또는 시스템 설정 반영
+  (function () {
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+  })();
+</script>
+</body>
+</html>
